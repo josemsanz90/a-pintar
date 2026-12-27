@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>A pintar</title>
+<meta name="claude:search" content="Cuaderno de colorear para niños pequeños. Se elige un dibujo y un color, y se pinta tocando cada zona o con el dedo. Botones grandes en forma de ceras.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="A pintar">
+<meta name="theme-color" content="#2f6bd8">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--mesa:#2f6bd8;--papel:#fff;--tinta:#1d1d2b;--sol:#ffd23f}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--mesa);font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+main{display:flex;flex-direction:column;gap:8px;height:100vh;height:100dvh;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));max-width:760px;margin:auto}
+button{border:3px solid var(--tinta);background:var(--papel);border-radius:18px;cursor:pointer;font:inherit;color:var(--tinta)}
+button:focus-visible{outline:4px solid var(--sol);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--sol)}
+</style>
+</head>
+<body>
+<main>
+<style>
+#arriba{display:flex;gap:6px;align-items:center;flex:none}
+#musica{flex:0 0 44px;height:40px;font-size:18px}
+#secciones{min-width:0;display:flex;gap:6px;overflow-x:auto;flex:none;padding:2px}
+#secciones button{flex:none;height:40px;padding:0 12px;font-weight:700;font-size:14px;white-space:nowrap}
+#dibujos{display:flex;gap:8px;overflow-x:auto;flex:none;padding:2px}
+#dibujos button{flex:0 0 64px;height:60px;padding:3px}
+#dibujos svg{width:100%;height:100%;pointer-events:none}
+#hoja{flex:1;min-height:0;background:var(--papel);border-radius:14px;border:3px solid var(--tinta);padding:6px}
+#lienzo{width:100%;height:100%;touch-action:none;display:block}
+#utiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:none}
+#utiles button{height:46px;font-size:11px;font-weight:700;line-height:1.1}
+#utiles span{display:block;font-size:18px}
+#ceras{display:grid;grid-template-columns:repeat(6,1fr);gap:4px 6px;flex:none}
+#ceras button{height:42px;border:0;background:none;padding:0;transition:transform .12s}
+#ceras svg{width:100%;height:100%;pointer-events:none}
+#ceras button[aria-pressed="true"]{transform:translateY(-4px) scale(1.18);background:none;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 2px #fff)}
+</style>
+<div id="arriba"><button id="musica" aria-pressed="true" aria-label="Música">🎵</button><nav id="secciones" aria-label="Secciones"></nav></div>
+<svg id="magia" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+<nav id="dibujos" aria-label="Dibujos"></nav>
+<div id="hoja"><svg id="lienzo" viewBox="0 0 400 400" role="img" aria-label="Dibujo para colorear"></svg></div>
+<div id="utiles">
+<button id="tocar" aria-pressed="true"><span>🪣</span>Rellenar</button>
+<button id="boli" aria-pressed="false"><span>🖊️</span>Boli</button>
+<button id="rotu" aria-pressed="false"><span>🖌️</span>Rotulador</button>
+<button id="cera" aria-pressed="false"><span>🖍️</span>Cera</button>
+<button id="goma" aria-pressed="false"><span>🧽</span>Goma</button>
+<button id="borde" aria-pressed="true"><span>🔒</span>No salirme</button>
+<button id="atras"><span>↩️</span>Atrás</button>
+<button id="limpiar"><span>🗑️</span>Todo</button>
+</div>
+<div id="ceras" aria-label="Colores"></div>
+</main>
+<script>
+const P=d=>`<path d="${d}"/>`, C=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`, E=(x,y,a,b,t=0)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${t} ${x} ${y})"/>`;
+const R=(x,y,w,h,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+const ojo=(x,y)=>`<circle class="t" cx="${x}" cy="${y}" r="11"/>`, raya=d=>`<path class="l" d="${d}"/>`;
+const fondo=R(5,5,390,390,10);
+const D=[
+["Gato",fondo+P("M95 150L80 45L170 100Z")+P("M305 150L320 45L230 100Z")+E(200,335,95,55)+C(200,200,125)+E(165,250,42,34)+E(235,250,42,34)+P("M180 222H220L200 244Z")+ojo(152,180)+ojo(248,180)+raya("M120 240L45 228M120 258L50 270M280 240L355 228M280 258L350 270")],
+["Pez",fondo+P("M5 330Q100 300 200 330T395 330V395H5Z")+P("M285 200L375 120Q350 200 375 280Z")+P("M140 125Q200 35 250 120Z")+P("M150 270Q190 350 235 275Z")+E(185,200,130,90)+P("M135 118Q185 200 135 282Q72 260 57 215V185Q72 140 135 118Z")+ojo(108,180)+raya("M60 222Q78 235 95 222")+C(55,95,18)+C(90,55,12)+C(330,60,22)],
+["Casa",fondo+P("M5 320Q200 285 395 320V395H5Z")+C(330,70,40)+R(245,80,35,80)+R(80,170,240,160)+P("M55 180L200 60L345 180Z")+R(170,240,60,90,28)+R(102,210,50,50)+R(248,210,50,50)+C(200,132,22)+raya("M127 210V260M102 235H152M273 210V260M248 235H298")],
+["Mariposa",fondo+E(115,140,95,75,30)+E(285,140,95,75,-30)+E(130,270,70,60,-30)+E(270,270,70,60,30)+C(110,135,32)+C(290,135,32)+C(132,275,22)+C(268,275,22)+E(200,220,28,110)+C(200,100,38)+raya("M185 68Q170 25 135 30M215 68Q230 25 265 30M176 200H224M173 235H227M180 270H220")+ojo(186,95)+ojo(214,95)],
+["Flor",fondo+R(188,200,24,190,8)+E(130,320,65,28,30)+E(270,300,65,28,-30)+[0,60,120,180,240,300].map(a=>E(200+85*Math.cos(a*Math.PI/180),160+85*Math.sin(a*Math.PI/180),62,45,a)).join("")+C(200,160,62)+ojo(178,148)+ojo(222,148)+raya("M170 180Q200 205 230 180")],
+["Cohete",fondo+C(65,80,35)+P("M330 40L342 70L374 72L349 92L358 123L330 105L302 123L311 92L286 72L318 70Z")+P("M145 220L75 320L145 295Z")+P("M255 220L325 320L255 295Z")+P("M165 320Q150 370 200 390Q250 370 235 320Z")+P("M200 30Q290 120 255 320H145Q110 120 200 30Z")+P("M160 90H240Q225 55 200 30Q175 55 160 90Z")+C(200,160,38)+C(200,160,22)+R(145,255,110,30)],
+["Perro",fondo+E(200,335,90,55)+C(200,195,115)+E(92,185,38,85,18)+E(308,185,38,85,-18)+E(200,245,60,45)+E(200,220,22,16)+ojo(158,175)+ojo(242,175)+raya("M200 236V258M175 262Q200 280 225 262")],
+["Conejo",fondo+E(150,95,32,80,-10)+E(250,95,32,80,10)+E(150,95,14,55,-10)+E(250,95,14,55,10)+E(200,330,80,60)+C(200,210,95)+P("M186 232H214L200 248Z")+ojo(165,200)+ojo(235,200)+raya("M200 248V262M178 264Q200 280 222 264M140 235L80 225M140 250L85 262M260 235L320 225M260 250L315 262")],
+["Árbol",fondo+P("M5 345Q200 310 395 345V395H5Z")+R(175,210,50,150,8)+C(120,180,70)+C(280,180,70)+C(150,110,72)+C(250,110,72)+C(200,175,85)+C(150,150,16)+C(245,130,16)+C(220,210,16)+C(120,205,16)],
+["Arcoíris",fondo+P("M30 300A170 170 0 0 1 370 300H330A130 130 0 0 0 70 300Z")+P("M70 300A130 130 0 0 1 330 300H290A90 90 0 0 0 110 300Z")+P("M110 300A90 90 0 0 1 290 300H250A50 50 0 0 0 150 300Z")+P("M25 345Q5 300 50 295Q60 260 95 280Q135 275 135 310Q150 345 105 345Z")+P("M265 345Q250 310 265 300Q275 270 310 282Q345 262 355 298Q395 305 375 345Z")+C(200,70,40)+raya("M200 15V5M140 70H115M260 70H285M157 28L140 12M243 28L260 12")],
+["Princesa",fondo+P("M125 130Q110 265 95 290H305Q290 265 275 130Q260 60 200 60Q140 60 125 130Z")+P("M165 215L75 370H325L235 215Z")+P("M150 370Q175 290 200 250Q225 290 250 370Z")+C(150,240,28)+C(250,240,28)+R(170,200,60,55,12)+C(200,140,62)+P("M138 130Q155 70 215 80Q240 115 262 130Q250 75 200 70Q145 75 138 130Z")+P("M160 78L150 28L180 52L200 18L220 52L250 28L240 78Z")+ojo(178,145)+ojo(222,145)+raya("M180 172Q200 188 220 172")],
+["Castillo",fondo+P("M5 345Q200 320 395 345V395H5Z")+R(110,190,180,160)+R(55,140,70,210)+R(275,140,70,210)+P("M45 145L90 60L135 145Z")+P("M265 145L310 60L355 145Z")+R(165,115,70,80)+P("M155 120L200 40L245 120Z")+P("M170 350V285Q200 240 230 285V350Z")+R(75,180,30,45,15)+R(295,180,30,45,15)+C(200,160,18)+raya("M200 40V15L230 24L200 33")],
+["Cantante",fondo+P("M5 340H395V395H5Z")+P("M120 160Q110 50 200 50Q290 50 280 160L292 205H108Z")+P("M150 215L120 310H280L250 215Z")+R(160,305,30,55,8)+R(210,305,30,55,8)+C(200,140,65)+P("M136 135Q160 70 240 80L265 135Q215 125 195 95Q175 125 136 135Z")+E(280,240,38,13,-35)+R(296,195,16,50,6)+C(304,190,24)+P("M200 232L210 252L232 255L216 270L220 292L200 281L180 292L184 270L168 255L190 252Z")+ojo(177,148)+ojo(225,148)+E(201,178,16,11)+P("M60 60L70 85L97 88L77 105L83 132L60 118L37 132L43 105L23 88L50 85Z")+C(335,80,16)+raya("M351 80V30L375 45")],
+["Guitarra",fondo+R(185,40,30,190)+R(170,15,60,55,10)+C(200,205,65)+C(200,295,90)+C(200,260,30)+R(165,325,70,20)+raya("M192 70V325M208 70V325")+C(70,300,25)+raya("M95 300V220L130 235")+C(320,150,25)+raya("M345 150V70L375 90")],
+["Casa de muñecas",fondo+R(55,130,290,250)+P("M35 135L200 25L365 135Z")+R(70,145,125,105)+R(205,145,125,105)+R(70,260,125,110)+R(205,260,125,110)+C(200,88,22)+R(85,210,75,30)+R(85,195,25,20)+C(265,185,20)+P("M245 250L265 205L285 250Z")+R(90,315,85,15)+R(95,330,10,40)+R(160,330,10,40)+C(132,300,14)+R(240,290,55,80,20)+C(282,335,5)],
+["Gatito con lazo",fondo+P("M5 340H395V395H5Z")+E(200,300,70,60)+P("M110 140L115 45L180 100Z")+P("M290 140L285 45L220 100Z")+E(200,170,110,90)+P("M200 260L140 235V290Z")+P("M200 260L260 235V290Z")+C(200,262,18)+ojo(160,165)+ojo(240,165)+P("M188 195H212L200 210Z")+raya("M200 210Q190 228 175 218M200 210Q210 228 225 218")+C(165,350,22)+C(235,350,22)],
+["Coche",fondo+P("M5 310H395V395H5Z")+P("M40 290V225Q45 200 90 195L135 120H270L320 195Q365 200 365 235V290Z")+P("M148 135H195V192H105Z")+P("M210 135H260L298 192H210Z")+C(110,295,42)+C(295,295,42)+C(110,295,17)+C(295,295,17)+R(335,220,30,25,8)+C(330,70,38)+raya("M30 355H90M160 355H240M310 355H370")]
+];
+const SEC=[["🐱 Animales",["Gato","Perro","Conejo","Pez","Mariposa"]],["🌳 Naturaleza",["Flor","Árbol","Arcoíris"]],["👑 Princesas",["Princesa","Castillo"]],["🎤 Música",["Cantante","Guitarra"]],["🏠 Casitas",["Casa de muñecas","Gatito con lazo","Casa"]],["🚀 Vehículos",["Coche","Cohete"]]];
+const COL=[["rojo","#ef3b36"],["naranja","#ff8a1f"],["amarillo","#ffd91a"],["verde claro","#8fd43a"],["verde","#1f9d55"],["celeste","#6fd0f5"],["azul","#2457d6"],["morado","#8e4fd1"],["rosa","#ff78b4"],["marrón","#8d5a32"],["negro","#33333d"],["gris","#a8adb8"]];
+const $=i=>document.getElementById(i), lienzo=$("lienzo"), NS="http://www.w3.org/2000/svg";
+let actual=0,efecto=false,color=COL[0][1],modo="tocar",trazo=null,puntero=null;
+const obras=D.map(()=>null), hist=D.map(()=>[]);
+// Capa de pintura (.p) debajo y líneas (.f) encima en modo multiplicar: la goma nunca borra el dibujo.
+const estilo='<style>.f{mix-blend-mode:multiply}.f>*{fill:#fff;stroke:#1d1d2b;stroke-width:5;stroke-linejoin:round}.f>.t{fill:#1d1d2b;pointer-events:none}.f>.l{fill:none;stroke-linecap:round;pointer-events:none}.p{pointer-events:none}</style>';
+function montar(i){return `<defs></defs><g class="p" fill="none" stroke-linecap="round" stroke-linejoin="round"></g><g class="f">${D[i][1]}</g>`}
+// Recorte de la zona k: lo que queda visible tras tapar las formas que tiene encima.
+function recortes(){
+  [...lienzo.querySelector(".f").children].forEach((_,k,zonas)=>{
+    const m=document.createElementNS(NS,"mask");m.id="m"+k;m.setAttribute("maskUnits","userSpaceOnUse");
+    m.innerHTML='<rect width="400" height="400" fill="#fff"/>';
+    zonas.slice(k+1).filter(z=>!z.classList.length).forEach(z=>{const c=z.cloneNode();c.setAttribute("fill","#000");m.append(c)});
+    lienzo.querySelector("defs").append(m);
+    // Máscara para los trazos: solo el interior de la zona k.
+    const t=m.cloneNode(true),dentro=zonas[k].cloneNode();t.id="s"+k;t.firstChild.setAttribute("fill","#000");
+    dentro.removeAttribute("class");dentro.setAttribute("fill","#fff");t.firstChild.after(dentro);
+    lienzo.querySelector("defs").append(t);
+  });
+}
+function abrir(i){
+  if(lienzo.querySelector(".f"))obras[actual]=lienzo.innerHTML;
+  actual=i;trazo=puntero=null;
+  if(obras[i])lienzo.innerHTML=obras[i];else{lienzo.innerHTML=estilo+montar(i);recortes()}
+  marcar();
+}
+function punto(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(lienzo.getScreenCTM().inverse());return p.x.toFixed(1)+" "+p.y.toFixed(1)}
+function guardar(){hist[actual].push(lienzo.innerHTML);if(hist[actual].length>40)hist[actual].shift()}
+const GROSOR={boli:7,rotu:24,cera:32,goma:34};
+let limite=true;
+const nuevo=(t,a={})=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);return n};
+lienzo.addEventListener("pointerdown",e=>{
+  if(puntero!==null)return;
+  const z=e.target.closest(".f>:not(.t):not(.l)");
+  const recorte=()=>`url(#m${[...z.parentNode.children].indexOf(z)})`;
+  if(modo=="tocar"){
+    if(!z)return;
+    guardar();
+    const c=z.cloneNode(),g=nuevo("g",{mask:recorte()}),f=nuevo("g");c.style.fill=color;
+    if(efecto)f.setAttribute("filter","url(#relieve)");
+    f.append(c);g.append(f);lienzo.querySelector(".p").append(g);
+    return;
+  }
+  if(limite&&!z)return;
+  guardar();puntero=e.pointerId;lienzo.setPointerCapture(puntero);
+  const p=punto(e),g=nuevo("g",limite?{mask:recorte().replace("#m","#s")}:{});
+  trazo=nuevo("path",{d:`M${p}L${p}`,stroke:modo=="goma"?"#fff":color,"stroke-width":GROSOR[modo]});
+  if(modo!="goma"&&(modo=="cera"||efecto))trazo.setAttribute("filter",efecto?"url(#relieve)":"url(#grano)");
+  g.append(trazo);lienzo.querySelector(".p").append(g);
+});
+lienzo.addEventListener("pointermove",e=>{if(trazo&&e.pointerId===puntero)trazo.setAttribute("d",trazo.getAttribute("d")+"L"+punto(e))});
+for(const ev of["pointerup","pointercancel"])lienzo.addEventListener(ev,e=>{if(e.pointerId===puntero)trazo=puntero=null});
+function marcar(){for(const b of $("dibujos").children)b.setAttribute("aria-pressed",b.dataset.i==actual)}
+function miniatura(d,i){const b=document.createElement("button");b.ariaLabel=d[0];b.dataset.i=i;b.innerHTML=`<svg viewBox="0 0 400 400" fill="#fff" stroke="#1d1d2b" stroke-width="10">${d[1].replace(fondo,"").replace(/class="t"/g,'fill="#1d1d2b"').replace(/class="l"/g,'fill="none"')}</svg>`;b.onclick=()=>abrir(i);$("dibujos").append(b)}
+function seccion(n){
+  $("dibujos").replaceChildren();$("dibujos").scrollLeft=0;
+  const ids=SEC[n][1].map(t=>D.findIndex(d=>d[0]==t));
+  ids.forEach(i=>miniatura(D[i],i));
+  [...$("secciones").children].forEach((b,j)=>b.setAttribute("aria-pressed",j==n));
+  abrir(ids[0]);
+}
+SEC.forEach(([t],n)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>seccion(n);$("secciones").append(b)});
+COL.forEach(([n,c],i)=>{const b=document.createElement("button");b.ariaLabel=n;b.setAttribute("aria-pressed",i==0);
+  b.innerHTML=`<svg viewBox="0 0 40 60"><path d="M20 2L30 18H10Z" fill="${c}" stroke="#1d1d2b" stroke-width="2.5" stroke-linejoin="round"/><rect x="6" y="18" width="28" height="40" rx="4" fill="${c}" stroke="#1d1d2b" stroke-width="2.5"/><path d="M6 27H34M6 50H34" stroke="#1d1d2b" stroke-width="2.5"/></svg>`;
+  b.onclick=()=>{color=c;efecto=false;if(modo=="goma")elegir(pintar);[...$("ceras").children].forEach(x=>x.setAttribute("aria-pressed",x==b))};$("ceras").append(b)});
+let pintar="tocar";
+function elegir(m){modo=m;if(m!="goma")pintar=m;for(const x of["tocar","boli","rotu","cera","goma"])$(x).setAttribute("aria-pressed",x==m)}
+// Colores mágicos: brillantina y arcoíris, con relieve.
+const chispa=(x,y,r)=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="#fff"/>`;
+const brilli=(id,base,claro)=>`<pattern id="${id}" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="44" height="44" fill="${base}"/>`+
+  [[5,9],[19,4],[33,13],[11,24],[27,27],[40,34],[4,39],[21,40],[38,3],[16,15],[31,41],[42,22]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${2+i%3}" fill="${i%2?claro:"#fff"}" opacity=".8"/>`).join("")+chispa(13,33,7)+chispa(30,8,6)+chispa(36,25,5)+`</pattern>`;
+const MAGICOS=[["brilli rosa","b-rosa","#f0379a","#ffc2e4"],["brilli morado","b-morado","#8a3fe0","#e0c4ff"],["brilli azul","b-azul","#1478e0","#b5e6ff"],["brilli verde","b-verde","#0fa876","#baffdc"],["brilli oro","b-oro","#d99a00","#fff19a"],["arcoíris","b-iris"]];
+$("magia").innerHTML=`<defs>${MAGICOS.slice(0,5).map(m=>brilli(m[1],m[2],m[3])).join("")}
+<linearGradient id="b-iris" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="90" y2="90" spreadMethod="repeat">${["#ef3b36","#ff8a1f","#ffd91a","#1f9d55","#2457d6","#8e4fd1","#ef3b36"].map((c,i)=>`<stop offset="${i/6}" stop-color="${c}"/>`).join("")}</linearGradient>
+<filter id="relieve" filterUnits="userSpaceOnUse" x="0" y="0" width="400" height="400" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b"/><feSpecularLighting in="b" surfaceScale="5" specularConstant=".9" specularExponent="18" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="40"/></feSpecularLighting><feComposite in="l" in2="SourceAlpha" operator="in" result="l2"/><feComposite in="SourceGraphic" in2="l2" operator="arithmetic" k2="1" k3="1"/></filter>
+<filter id="grano" filterUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 3.4" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></defs>`;
+MAGICOS.forEach(([n,id])=>{const b=document.createElement("button");b.ariaLabel=n;b.setAttribute("aria-pressed",false);
+  b.innerHTML=`<svg viewBox="0 0 40 60"><path d="M20 2L30 18H10Z" fill="url(#${id})" stroke="#1d1d2b" stroke-width="2.5" stroke-linejoin="round"/><rect x="6" y="18" width="28" height="40" rx="4" fill="url(#${id})" stroke="#1d1d2b" stroke-width="2.5"/>${chispa(33,12,7)}</svg>`;
+  b.onclick=()=>{color=`url(#${id})`;efecto=true;if(modo=="goma")elegir(pintar);[...$("ceras").children].forEach(x=>x.setAttribute("aria-pressed",x==b))};$("ceras").append(b)});
+// Musiquita propia generada en el momento (empieza con el primer toque).
+let audio=null,suena=true,paso=0,reloj=null;
+const NOTAS=[523,659,784,659,880,784,659,0,587,659,784,880,784,659,523,0],BAJO=[131,175,196,131];
+function nota(f,d,v,tipo){const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d)}
+function sonar(){
+  // En iPhone, "playback" permite sonar aunque el móvil esté en silencio.
+  try{navigator.audioSession.type="playback"}catch(e){}
+  if(!audio){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;audio=new A()}
+  audio.resume();
+  if(!reloj)reloj=setInterval(()=>{if(NOTAS[paso%16])nota(NOTAS[paso%16],.4,.2,"triangle");if(paso%4==0)nota(BAJO[(paso/4)%4],1,.18,"sine");paso++},330);
+}
+function callar(){clearInterval(reloj);reloj=null}
+for(const ev of["pointerup","touchend","click"])addEventListener(ev,e=>{if(suena&&!e.target.closest("#musica"))sonar()},true);
+$("musica").onclick=()=>{suena=!reloj;suena?sonar():callar();$("musica").setAttribute("aria-pressed",suena);$("musica").textContent=suena?"🎵":"🔇"};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)callar()});
+for(const m of["tocar","boli","rotu","cera","goma"])$(m).onclick=()=>elegir(m);
+$("borde").onclick=()=>{limite=!limite;$("borde").setAttribute("aria-pressed",limite);$("borde").firstChild.textContent=limite?"🔒":"🔓"};
+$("atras").onclick=()=>{const h=hist[actual].pop();if(h){lienzo.innerHTML=h;trazo=puntero=null}};
+$("limpiar").onclick=()=>{guardar();lienzo.innerHTML=estilo+montar(actual);recortes()};
+seccion(0);
+</script>
+</body>
+</html>
